@@ -77,65 +77,67 @@ const Transactions = () => {
 
           {/* Transactions Table */}
           <Card hover={false} padding={false}>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-navy-800">
-                    <th className="text-left py-4 px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Date</th>
-                    <th className="text-left py-4 px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Type</th>
-                    <th className="text-left py-4 px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Description</th>
-                    <th className="text-right py-4 px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Amount</th>
-                    <th className="text-right py-4 px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {transactions.map((tx, index) => {
-                    const config = typeConfig[tx.type];
-                    const Icon = config.icon;
-                    
-                    return (
-                      <motion.tr
-                        key={tx.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                        className="border-b border-slate-100 dark:border-navy-800/50 hover:bg-slate-50 dark:hover:bg-navy-800/30 transition-colors"
-                      >
-                        <td className="py-4 px-6 text-sm font-mono text-slate-600 dark:text-slate-400">
-                          {formatDate(tx.date)}
-                        </td>
-                        <td className="py-4 px-6">
-                          <div className="flex items-center gap-2">
-                            <div className={`p-1.5 rounded-lg ${config.bg}`}>
-                              <Icon className={`w-4 h-4 ${config.color}`} />
+            <div className="overflow-x-auto -mx-4 sm:mx-0">
+              <div className="inline-block min-w-full align-middle">
+                <table className="w-full min-w-[640px]">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-navy-800">
+                      <th className="text-left py-4 px-4 sm:px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Date</th>
+                      <th className="text-left py-4 px-4 sm:px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Type</th>
+                      <th className="text-left py-4 px-4 sm:px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Description</th>
+                      <th className="text-right py-4 px-4 sm:px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Amount</th>
+                      <th className="text-right py-4 px-4 sm:px-6 text-sm font-medium text-slate-500 dark:text-slate-400">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {transactions.map((tx, index) => {
+                      const config = typeConfig[tx.type];
+                      const Icon = config.icon;
+                      
+                      return (
+                        <motion.tr
+                          key={tx.id}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.05 }}
+                          className="border-b border-slate-100 dark:border-navy-800/50 hover:bg-slate-50 dark:hover:bg-navy-800/30 transition-colors"
+                        >
+                          <td className="py-4 px-4 sm:px-6 text-sm font-mono text-slate-600 dark:text-slate-400">
+                            {formatDate(tx.date)}
+                          </td>
+                          <td className="py-4 px-4 sm:px-6">
+                            <div className="flex items-center gap-2">
+                              <div className={`p-1.5 rounded-lg ${config.bg}`}>
+                                <Icon className={`w-4 h-4 ${config.color}`} />
+                              </div>
+                              <span className="text-sm font-medium text-slate-800 dark:text-white">
+                                {config.label}
+                              </span>
                             </div>
-                            <span className="text-sm font-medium text-slate-800 dark:text-white">
-                              {config.label}
+                          </td>
+                          <td className="py-4 px-4 sm:px-6 text-sm text-slate-600 dark:text-slate-400">
+                            {tx.description}
+                          </td>
+                          <td className={`py-4 px-4 sm:px-6 text-sm font-mono font-semibold text-right ${
+                            tx.type === 'distribution' ? 'text-success' : 'text-slate-800 dark:text-white'
+                          }`}>
+                            {tx.type === 'distribution' ? '+' : ''}{formatCurrency(tx.amount)}
+                          </td>
+                          <td className="py-4 px-4 sm:px-6 text-right">
+                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-success/10 text-success">
+                              Completed
                             </span>
-                          </div>
-                        </td>
-                        <td className="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
-                          {tx.description}
-                        </td>
-                        <td className={`py-4 px-6 text-sm font-mono font-semibold text-right ${
-                          tx.type === 'distribution' ? 'text-success' : 'text-slate-800 dark:text-white'
-                        }`}>
-                          {tx.type === 'distribution' ? '+' : ''}{formatCurrency(tx.amount)}
-                        </td>
-                        <td className="py-4 px-6 text-right">
-                          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-success/10 text-success">
-                            Completed
-                          </span>
-                        </td>
-                      </motion.tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                          </td>
+                        </motion.tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* Pagination */}
-            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 dark:border-navy-800">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-4 border-t border-slate-200 dark:border-navy-800">
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 Showing 1-8 of 8 transactions
               </p>

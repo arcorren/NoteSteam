@@ -26,8 +26,8 @@ const Header = () => {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Desktop Navigation - Only visible on lg (1024px) and up */}
+          <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -39,8 +39,8 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Desktop Actions - Only visible on lg (1024px) and up */}
+          <div className="hidden lg:flex items-center gap-4">
             <ThemeToggle />
             <Link to="/dashboard">
               <Button variant="ghost" size="sm">Login</Button>
@@ -50,37 +50,38 @@ const Header = () => {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile/Tablet Menu Button - Visible below lg (1024px) */}
+          <div className="flex lg:hidden items-center gap-3">
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-600 dark:text-slate-400"
+              className="p-2 text-slate-600 dark:text-slate-400 hover:text-amber-500 transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800"
+              aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile/Tablet Menu - Visible below lg (1024px) */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-slate-200 dark:border-navy-800">
+          <div className="lg:hidden py-4 border-t border-slate-200 dark:border-navy-800">
             <nav className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-slate-600 dark:text-slate-400 hover:text-amber-500 text-sm font-medium"
+                  className="text-slate-600 dark:text-slate-400 hover:text-amber-500 text-sm font-medium py-2 px-2 rounded-md hover:bg-slate-100 dark:hover:bg-navy-800"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.name}
                 </a>
               ))}
               <div className="flex flex-col gap-2 pt-4 border-t border-slate-200 dark:border-navy-800">
-                <Link to="/dashboard">
+                <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)}>
                   <Button variant="ghost" className="w-full justify-center">Login</Button>
                 </Link>
-                <Link to="/dashboard">
+                <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)}>
                   <Button className="w-full justify-center">Get Started →</Button>
                 </Link>
               </div>
@@ -93,5 +94,3 @@ const Header = () => {
 };
 
 export default Header;
-
-

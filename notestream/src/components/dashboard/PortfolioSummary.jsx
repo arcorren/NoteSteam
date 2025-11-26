@@ -46,13 +46,13 @@ const PortfolioSummary = () => {
         </div>
 
         <div className="border-t border-slate-200 dark:border-navy-800 pt-6">
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {/* Monthly Income */}
             <div>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">
                 Current Monthly Income
               </p>
-              <p className="text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white">
+              <p className="text-xl sm:text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white">
                 {formatCurrency(portfolio.currentMonthlyIncome)}
               </p>
               <p className="text-xs text-success mt-1">
@@ -66,7 +66,7 @@ const PortfolioSummary = () => {
                 <Percent className="w-3 h-3" />
                 Effective Yield
               </p>
-              <p className="text-2xl font-bold font-mono-numbers text-amber-500">
+              <p className="text-xl sm:text-2xl font-bold font-mono-numbers text-amber-500">
                 {portfolio.effectiveYield}% APY
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -80,7 +80,7 @@ const PortfolioSummary = () => {
                 <Calendar className="w-3 h-3" />
                 Next Distribution
               </p>
-              <p className="text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white">
+              <p className="text-xl sm:text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white">
                 {formatDate(portfolio.nextDistribution)}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">

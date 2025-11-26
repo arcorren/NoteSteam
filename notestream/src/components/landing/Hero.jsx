@@ -70,15 +70,15 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-8 shadow-xl">
+            <div className="relative bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 p-6 sm:p-8 shadow-xl">
               {/* Mock yield display */}
-              <div className="text-center mb-8">
+              <div className="text-center mb-6 sm:mb-8">
                 <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">Your Monthly Income</p>
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", delay: 0.5, duration: 0.8 }}
-                  className="text-5xl font-bold font-mono-numbers text-amber-500"
+                  className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono-numbers text-amber-500"
                 >
                   $178.43
                 </motion.div>
@@ -99,14 +99,14 @@ const Hero = () => {
               </div>
 
               {/* Portfolio stats */}
-              <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-200 dark:border-navy-800">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-slate-200 dark:border-navy-800">
                 <div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Total Value</p>
-                  <p className="text-xl font-semibold font-mono-numbers text-slate-800 dark:text-white">$25,847</p>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Total Value</p>
+                  <p className="text-lg sm:text-xl font-semibold font-mono-numbers text-slate-800 dark:text-white">$25,847</p>
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Yield</p>
-                  <p className="text-xl font-semibold font-mono-numbers text-success">8.2% APY</p>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Yield</p>
+                  <p className="text-lg sm:text-xl font-semibold font-mono-numbers text-success">8.2% APY</p>
                 </div>
               </div>
             </div>
@@ -116,10 +116,10 @@ const Hero = () => {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.2 }}
-              className="absolute -right-4 top-8 bg-white dark:bg-navy-800 rounded-lg shadow-lg border border-slate-200 dark:border-navy-700 px-4 py-2"
+              className="absolute -right-2 sm:-right-4 top-4 sm:top-8 bg-white dark:bg-navy-800 rounded-lg shadow-lg border border-slate-200 dark:border-navy-700 px-3 sm:px-4 py-2"
             >
               <p className="text-xs text-slate-500 dark:text-slate-400">Next Distribution</p>
-              <p className="text-sm font-semibold text-slate-800 dark:text-white">Dec 15, 2025</p>
+              <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-white">Dec 15, 2025</p>
             </motion.div>
           </motion.div>
         </div>

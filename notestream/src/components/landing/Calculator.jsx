@@ -73,7 +73,7 @@ const Calculator = () => {
               <label className="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">
                 Select Your Tier
               </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {yieldTiers.map((t, index) => (
                   <button
                     key={t.name}
@@ -87,7 +87,7 @@ const Calculator = () => {
                     `}
                   >
                     <p className="font-semibold text-slate-800 dark:text-white">{t.name}</p>
-                    <p className="text-2xl font-bold font-mono-numbers text-amber-500 my-1">
+                    <p className="text-xl sm:text-2xl font-bold font-mono-numbers text-amber-500 my-1">
                       {t.rate}%
                     </p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -110,14 +110,14 @@ const Calculator = () => {
               <h3 className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-6">
                 Your Projected Returns
               </h3>
-              <div className="grid grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                 <div>
                   <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">Monthly Income</p>
                   <motion.p
                     key={returns.monthlyIncome}
                     initial={{ scale: 0.9 }}
                     animate={{ scale: 1 }}
-                    className="text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white"
+                    className="text-xl sm:text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white"
                   >
                     {formatCurrency(returns.monthlyIncome)}
                   </motion.p>
@@ -128,7 +128,7 @@ const Calculator = () => {
                     key={returns.yearOneTotal}
                     initial={{ scale: 0.9 }}
                     animate={{ scale: 1 }}
-                    className="text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white"
+                    className="text-xl sm:text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white"
                   >
                     {formatCurrency(returns.yearOneTotal)}
                   </motion.p>
@@ -139,7 +139,7 @@ const Calculator = () => {
                     key={returns.totalAtMaturity}
                     initial={{ scale: 0.9 }}
                     animate={{ scale: 1 }}
-                    className="text-2xl font-bold font-mono-numbers text-success"
+                    className="text-xl sm:text-2xl font-bold font-mono-numbers text-success"
                   >
                     {formatCurrency(returns.totalAtMaturity)}
                   </motion.p>

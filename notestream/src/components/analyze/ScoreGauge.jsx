@@ -30,7 +30,7 @@ const ScoreGauge = ({ score, recommendation, analysisTime }) => {
           className="relative inline-flex items-center justify-center"
         >
           {/* Background circle */}
-          <svg className="w-40 h-40 transform -rotate-90">
+          <svg className="w-32 h-32 sm:w-40 sm:h-40 transform -rotate-90">
             <circle
               cx="80"
               cy="80"
@@ -61,11 +61,11 @@ const ScoreGauge = ({ score, recommendation, analysisTime }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className={`text-5xl font-bold font-mono-numbers ${scoreColor}`}
+              className={`text-4xl sm:text-5xl font-bold font-mono-numbers ${scoreColor}`}
             >
               {score}
             </motion.span>
-            <span className="text-slate-400 text-sm">/100</span>
+            <span className="text-slate-400 text-xs sm:text-sm">/100</span>
           </div>
         </motion.div>
 

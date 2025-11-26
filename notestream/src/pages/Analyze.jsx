@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ThemeToggle } from '../components/ui';
+import { DashboardHeader } from '../components/dashboard';
 import {
   AnalyzerHeader,
   InputSection,
@@ -73,22 +72,7 @@ const Analyze = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-navy-950">
-      {/* Simple Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-navy-950/80 backdrop-blur-md border-b border-slate-200 dark:border-navy-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg flex items-center justify-center">
-                <span className="text-navy-950 font-bold text-sm">N</span>
-              </div>
-              <span className="text-xl font-bold text-slate-800 dark:text-white">
-                Note<span className="text-amber-500">Stream</span>
-              </span>
-            </Link>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <DashboardHeader />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <AnalyzerHeader />
