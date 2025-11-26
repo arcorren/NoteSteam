@@ -71,10 +71,10 @@ const Analyze = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950">
+    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 overflow-x-hidden">
       <DashboardHeader />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 w-full box-border">
         <AnalyzerHeader />
 
         {/* Input Section */}

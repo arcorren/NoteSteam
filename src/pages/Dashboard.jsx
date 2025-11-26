@@ -10,10 +10,10 @@ import { userData } from '../data/dummyData';
 
 const Dashboard = () => {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950">
+    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 overflow-x-hidden">
       <DashboardHeader />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 w-full box-border">
         {/* Welcome Header */}
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-slate-800 dark:text-white">

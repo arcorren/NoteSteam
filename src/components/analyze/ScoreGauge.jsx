@@ -27,10 +27,13 @@ const ScoreGauge = ({ score, recommendation, analysisTime }) => {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", duration: 0.8 }}
-          className="relative inline-flex items-center justify-center"
+          className="relative inline-flex items-center justify-center w-32 h-32 sm:w-40 sm:h-40"
         >
           {/* Background circle */}
-          <svg className="w-32 h-32 sm:w-40 sm:h-40 transform -rotate-90">
+          <svg 
+            className="w-full h-full transform -rotate-90"
+            viewBox="0 0 160 160"
+          >
             <circle
               cx="80"
               cy="80"

@@ -40,16 +40,16 @@ const NoteDetails = ({ note }) => {
           Note Overview
         </h2>
 
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {details.map((detail, index) => (
             <div 
               key={detail.label}
-              className="flex justify-between items-start py-2 border-b border-slate-100 dark:border-navy-800 last:border-0"
+              className="flex justify-between items-start gap-3 py-2 border-b border-slate-100 dark:border-navy-800 last:border-0"
             >
-              <span className="text-sm text-slate-500 dark:text-slate-400">
+              <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex-shrink-0">
                 {detail.label}
               </span>
-              <span className="text-sm font-medium text-slate-800 dark:text-white text-right max-w-[60%]">
+              <span className="text-xs sm:text-sm font-medium text-slate-800 dark:text-white text-right break-words min-w-0">
                 {detail.value}
               </span>
             </div>

@@ -79,23 +79,23 @@ const HealthMetrics = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
           {metrics.map((metric, index) => (
             <motion.div
               key={metric.title}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
-              className="p-4 rounded-lg bg-slate-50 dark:bg-navy-800/50 border border-slate-100 dark:border-navy-700"
+              className="p-3 sm:p-4 rounded-lg bg-slate-50 dark:bg-navy-800/50 border border-slate-100 dark:border-navy-700 min-w-0"
             >
-              <div className="flex items-center gap-2 mb-3">
-                <metric.icon className="w-4 h-4 text-slate-400" />
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+                <metric.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 flex-shrink-0" />
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
                   {metric.title}
                 </p>
               </div>
 
-              <p className="text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white mb-1">
+              <p className="text-lg sm:text-2xl font-bold font-mono-numbers text-slate-800 dark:text-white mb-1 truncate">
                 {metric.format(metric.value)}
               </p>
 
@@ -110,10 +110,10 @@ const HealthMetrics = () => {
                 </div>
               )}
 
-              <p className={`text-xs flex items-center gap-1 ${statusColors[metric.status]}`}>
-                {metric.status === 'excellent' && <Check className="w-3 h-3" />}
-                {metric.status === 'healthy' && <Check className="w-3 h-3" />}
-                {metric.detail}
+              <p className={`text-xs flex items-center gap-1 ${statusColors[metric.status]} truncate`}>
+                {metric.status === 'excellent' && <Check className="w-3 h-3 flex-shrink-0" />}
+                {metric.status === 'healthy' && <Check className="w-3 h-3 flex-shrink-0" />}
+                <span className="truncate">{metric.detail}</span>
               </p>
             </motion.div>
           ))}
